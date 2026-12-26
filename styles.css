@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -27,7 +27,7 @@ body {
   color: var(--text);
   font-family: var(--font-ar);
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -48,7 +48,7 @@ html[lang="en"] body {
   width: 0%;
   background: linear-gradient(90deg, var(--accent), var(--accent-2), #ec4899);
   box-shadow: 0 0 12px var(--accent-2);
-  z-index: 100;
+  z-index: 130;
   transition: width 0.08s linear;
 }
 
@@ -94,12 +94,23 @@ html[lang="en"] body {
 
 /* Header */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 50;
-  background: rgba(7, 11, 20, 0.8);
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 120;
+  background: rgba(7, 11, 20, 0.86);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
+}
+
+main {
+  padding-top: 72px;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 .nav-wrapper {
