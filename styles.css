@@ -766,6 +766,42 @@ section[id] {
   border-color: var(--accent-2);
 }
 
+.contact-wa {
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #bbf7d0;
+}
+
+.contact-wa:hover {
+  border-color: #22c55e;
+}
+
+.contact-fb {
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #bfdbfe;
+}
+
+.contact-fb:hover {
+  border-color: #3b82f6;
+}
+
+.contact-ig {
+  border-color: rgba(236, 72, 153, 0.35);
+  color: #fbcfe8;
+}
+
+.contact-ig:hover {
+  border-color: #ec4899;
+}
+
+.contact-fav {
+  border-color: rgba(168, 85, 247, 0.4);
+  color: #e9d5ff;
+}
+
+.contact-fav:hover {
+  border-color: #a855f7;
+}
+
 .contact-form {
   padding: 1.85rem;
   display: grid;
