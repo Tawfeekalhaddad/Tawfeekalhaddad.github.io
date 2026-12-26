@@ -44,6 +44,9 @@ const translations = {
     copyCode: "نسخ",
     copiedCode: "تم النسخ ✓",
     viewArch: "عرض المعمارية الهندسية ↗",
+    viewPreview: "معاينة فيديو ▶",
+    tabArch: "المعمارية الهندسية",
+    tabVideo: "فيديو الوصف والمعاينة ▶",
     modalPipelineTitle: "مخطط تدفق النظام (System Pipeline)",
     modalHighlightsTitle: "أبرز التفاصيل الهندسية",
     projectsEyebrow: "مشاريع هندسية مختارة",
@@ -153,6 +156,9 @@ const translations = {
     copyCode: "Copy",
     copiedCode: "Copied ✓",
     viewArch: "View System Architecture ↗",
+    viewPreview: "Video Demo ▶",
+    tabArch: "System Architecture",
+    tabVideo: "Video Description & Demo ▶",
     modalPipelineTitle: "System Pipeline",
     modalHighlightsTitle: "Engineering Highlights",
     projectsEyebrow: "SELECTED ENGINEERING WORK",
@@ -782,6 +788,19 @@ const projectArchitectures = {
     },
     pipeline: ["Camera Feed", "YOLO + OCR", "Visual SLAM + BLE", "Vision-Language", "Audio Guidance"],
     chips: ["Python", "YOLO", "OCR", "Visual SLAM", "BLE Beacons", "VLM"],
+    image: "assets/proj-baseera.jpg",
+    videoScenes: {
+      ar: [
+        "المشهد 1: التقاط المشهد الداخلي لحظياً وتحليل الممر عبر كاميرا الذكاء الاصطناعي.",
+        "المشهد 2: رصد العوائق والأبواب بـ YOLO، قراءة اللوحات بـ OCR، وتحديد الموقع عبر Visual SLAM و BLE.",
+        "المشهد 3: دمج المخرجات في نموذج Vision-Language لإنتاج توجيه صوتي واضح للمكفوفين.",
+      ],
+      en: [
+        "Scene 1: Real-time indoor corridor capture and visual frame preprocessing.",
+        "Scene 2: YOLO obstacle detection, OCR sign extraction, and Visual SLAM + BLE localization.",
+        "Scene 3: Vision-Language synthesis delivering clear spoken spatial guidance.",
+      ],
+    },
   },
   inventory: {
     repo: "https://github.com/Tawfeekalhaddad/khair-baladna-inventory",
@@ -806,6 +825,19 @@ const projectArchitectures = {
     },
     pipeline: ["Web Client", "Business Logic", "Inventory DB", "Activity Logs", "Shortage Reports"],
     chips: ["Web App", "Database", "Inventory Logic", "Whacka"],
+    image: "assets/proj-inventory.jpg",
+    videoScenes: {
+      ar: [
+        "المشهد 1: واجهة إدارة المخازن والأنشطة لجمعية خير بلدنا للتنمية المستدامة.",
+        "المشهد 2: تتبع حركة الوارد والمنصرف وإطلاق تنبيهات النواقص الحرجة تلقائياً عند انخفاض الرصيد.",
+        "المشهد 3: تقارير فورية تساعد فريق اللوجستيات على إعادة التوريد دون تأخير.",
+      ],
+      en: [
+        "Scene 1: Khair Baladna operational web dashboard for inventory and logistics.",
+        "Scene 2: Real-time stock movement ledger triggering critical shortage alerts on low thresholds.",
+        "Scene 3: Instant analytics and restock reports supporting foundation operations.",
+      ],
+    },
   },
   network: {
     repo: "https://github.com/Tawfeekalhaddad/enterprise-network-simulation",
@@ -832,6 +864,19 @@ const projectArchitectures = {
     },
     pipeline: ["HQ Core Router", "RIPv2 WAN Links", "3 Branch Routers", "VLAN Switches", "DHCP + SSH"],
     chips: ["Cisco Packet Tracer", "VLANs", "DHCP", "RIPv2", "SSH"],
+    image: "assets/proj-network.jpg",
+    videoScenes: {
+      ar: [
+        "المشهد 1: طوبولوجيا شبكة مؤسسية تربط المقر الرئيسي (HQ) بثلاثة فروع على Cisco Packet Tracer.",
+        "المشهد 2: تدفق الحزم بين الفروع عبر RIPv2 مع عزل الشبكات بـ VLANs وتوزيع IP تلقائياً بـ DHCP.",
+        "المشهد 3: تأمين إدارة الأجهزة عن بُعد عبر بروتوكول SSHv2 المشفر.",
+      ],
+      en: [
+        "Scene 1: Multi-branch Cisco Packet Tracer topology linking HQ with 3 branch offices.",
+        "Scene 2: Dynamic RIPv2 packet routing, 802.1Q VLAN isolation, and automated DHCP addressing.",
+        "Scene 3: Encrypted remote administration secured over SSHv2.",
+      ],
+    },
   },
   devlaunch: {
     repo: "https://github.com/Tawfeekalhaddad/devlaunch-velora-platform",
@@ -856,6 +901,19 @@ const projectArchitectures = {
     },
     pipeline: ["React / RN UI", "Auth Layer", "Firebase Cloud", "Stripe Checkout", "Live Telemetry"],
     chips: ["React", "React Native", "Firebase", "Stripe"],
+    image: "assets/proj-devlaunch.jpg",
+    videoScenes: {
+      ar: [
+        "المشهد 1: معمارية موحدة لمنصات الويب والموبايل في DevLaunch AI و VELORA ENTERPRISE.",
+        "المشهد 2: مزامنة جلسات المستخدمين مع Firebase وتجهيز اشتراكات الدفع عبر Stripe.",
+        "المشهد 3: نشر سريع وتجربة مستخدم متجاوبة على المتصفح والهاتف.",
+      ],
+      en: [
+        "Scene 1: Unified web & mobile prototype architecture for DevLaunch AI & VELORA.",
+        "Scene 2: Real-time Firebase authentication sync and Stripe subscription payloads.",
+        "Scene 3: Fast deployment and responsive experience across browser and mobile.",
+      ],
+    },
   },
   shopcore: {
     repo: "https://github.com/Tawfeekalhaddad/shopcore-nextjs-ecommerce",
@@ -880,6 +938,19 @@ const projectArchitectures = {
     },
     pipeline: ["Next.js UI", "Cart State", "API Route", "Total Validation", "Stripe Checkout"],
     chips: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe"],
+    image: "assets/proj-shopcore.jpg",
+    videoScenes: {
+      ar: [
+        "المشهد 1: واجهة متجر ShopCore المبنية بـ Next.js App Router و TypeScript و Tailwind CSS.",
+        "المشهد 2: إضافة المنتجات إلى السلة وحساب الإجمالي اللحظي مع التحقق عبر مسار /api/checkout.",
+        "المشهد 3: إتمام الدفع بأمان عبر بوابة Stripe Checkout.",
+      ],
+      en: [
+        "Scene 1: ShopCore storefront crafted with Next.js App Router, TypeScript & Tailwind CSS.",
+        "Scene 2: Live shopping cart updates verified by the /api/checkout server route.",
+        "Scene 3: Secure payment handoff powered by Stripe Checkout.",
+      ],
+    },
   },
   algopulse: {
     repo: "https://github.com/Tawfeekalhaddad/algopulse-cpp-python",
@@ -904,6 +975,19 @@ const projectArchitectures = {
     },
     pipeline: ["Problem Input", "Graph / DP Model", "C++17 / Python Core", "Unit Tests", "Verified Output"],
     chips: ["C++17", "Python", "Dijkstra", "DSU", "DP & Trie"],
+    image: "assets/proj-algopulse.jpg",
+    videoScenes: {
+      ar: [
+        "المشهد 1: مكتبة AlgoPulse لخوارزميات وهياكل بيانات المسابقات البرمجية (ICPC) بـ C++17 و Python.",
+        "المشهد 2: تتبع حي لخوارزمية Dijkstra لإيجاد أقصر مسار وربط العقد عبر DSU.",
+        "المشهد 3: التحقق التلقائي من جميع الخوارزميات عبر اختبارات unittest و C++ assert.",
+      ],
+      en: [
+        "Scene 1: AlgoPulse C++17 & Python competitive programming library for ICPC.",
+        "Scene 2: Live visualization of Dijkstra shortest-path traversal and DSU union-find.",
+        "Scene 3: Verified algorithmic correctness via automated unittest & C++ assert suites.",
+      ],
+    },
   },
 };
 
@@ -917,10 +1001,278 @@ const modalPipeline = document.getElementById("modalPipeline");
 const modalHighlights = document.getElementById("modalHighlights");
 const modalChips = document.getElementById("modalChips");
 const modalRepoLink = document.getElementById("modalRepoLink");
+const modalArchPane = document.getElementById("modalArchPane");
+const modalVideoPane = document.getElementById("modalVideoPane");
+const modalTabs = document.querySelectorAll(".modal-tab");
+const demoCanvas = document.getElementById("demoCanvas");
+const demoPlayBtn = document.getElementById("demoPlayBtn");
+const demoReplayBtn = document.getElementById("demoReplayBtn");
+const demoScrubber = document.getElementById("demoScrubber");
+const demoScrubberFill = document.getElementById("demoScrubberFill");
+const demoTime = document.getElementById("demoTime");
+const demoCaption = document.getElementById("demoCaption");
 
-function openProjectModal(key) {
+const DEMO_DURATION = 12; // seconds
+let currentModalKey = "baseera";
+let demoPlaying = false;
+let demoElapsed = 0;
+let demoLastTs = 0;
+let demoRafId = null;
+const loadedDemoImages = {};
+
+function getDemoImage(src) {
+  if (!src) return null;
+  if (!loadedDemoImages[src]) {
+    const img = new Image();
+    img.src = src;
+    loadedDemoImages[src] = img;
+  }
+  return loadedDemoImages[src];
+}
+
+function formatDemoTime(sec) {
+  const s = Math.max(0, Math.min(DEMO_DURATION, Math.floor(sec)));
+  return `00:${String(s).padStart(2, "0")} / 00:${String(DEMO_DURATION).padStart(2, "0")}`;
+}
+
+function drawDemoFrame(key, t) {
+  if (!demoCanvas) return;
+  const ctx = demoCanvas.getContext("2d");
+  const w = demoCanvas.width;
+  const h = demoCanvas.height;
+  const data = projectArchitectures[key];
+  if (!data) return;
+
+  const sceneIdx = t < 4 ? 0 : t < 8 ? 1 : 2;
+  const sceneT = (t % 4) / 4;
+
+  // Deep tech gradient backdrop
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, "#050814");
+  grad.addColorStop(1, "#0f172a");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle background grid
+  ctx.strokeStyle = "rgba(99, 102, 241, 0.12)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += 38) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+  }
+  for (let y = 0; y < h; y += 38) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+
+  // Scene 0 & 2 feature smooth Ken Burns preview image + HUD overlay
+  const img = getDemoImage(data.image);
+  if (sceneIdx === 0 && img && img.complete && img.naturalWidth > 0) {
+    const zoom = 1 + sceneT * 0.08;
+    const iw = w * 0.72 * zoom;
+    const ih = iw * (9 / 16);
+    ctx.save();
+    ctx.globalAlpha = 0.88;
+    ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2 + 12, iw, ih);
+    ctx.restore();
+  } else if (sceneIdx === 1) {
+    // Project-specific live animated visualization
+    if (key === "baseera") {
+      // Corridor perspective + moving YOLO box + BLE rings
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.4)";
+      ctx.strokeRect(120, 70, 520, 280);
+      const bx = 220 + Math.sin(t * 2.2) * 85;
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(bx, 130, 145, 165);
+      ctx.fillStyle = "rgba(34, 211, 238, 0.18)";
+      ctx.fillRect(bx, 108, 145, 22);
+      ctx.fillStyle = "#a5f3fc";
+      ctx.font = "bold 13px monospace";
+      ctx.fillText("YOLO: Obstacle 1.4m (0.94)", bx + 6, 123);
+
+      const pulseR = 16 + ((t * 45) % 65);
+      ctx.strokeStyle = `rgba(168, 85, 247, ${1 - pulseR / 85})`;
+      ctx.beginPath();
+      ctx.arc(560, 150, pulseR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#c084fc";
+      ctx.fillText("BLE + Visual SLAM", 490, 240);
+    } else if (key === "network") {
+      // HQ router sending packets to 3 branches
+      const hq = { x: w / 2, y: 120 };
+      const branches = [
+        { x: 160, y: 310, label: "Branch 1 · VLAN 10" },
+        { x: w / 2, y: 325, label: "Branch 2 · VLAN 20" },
+        { x: 600, y: 310, label: "Branch 3 · SSHv2" },
+      ];
+      branches.forEach((b, idx) => {
+        ctx.strokeStyle = "rgba(99, 102, 241, 0.65)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(hq.x, hq.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        const prog = (t * 0.8 + idx * 0.3) % 1;
+        const px = hq.x + (b.x - hq.x) * prog;
+        const py = hq.y + (b.y - hq.y) * prog;
+        ctx.fillStyle = "#22d3ee";
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(b.x - 72, b.y - 18, 144, 36);
+        ctx.strokeStyle = "#22d3ee";
+        ctx.strokeRect(b.x - 72, b.y - 18, 144, 36);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 12px monospace";
+        ctx.fillText(b.label, b.x - 62, b.y + 4);
+      });
+      ctx.fillStyle = "#4f46e5";
+      ctx.fillRect(hq.x - 85, hq.y - 24, 170, 46);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 13px monospace";
+      ctx.fillText("HQ-CORE-R1 (RIPv2)", hq.x - 72, hq.y + 4);
+    } else if (key === "algopulse") {
+      // Animated Dijkstra Graph Traversal
+      const pts = [
+        { x: 140, y: 220, n: "0" },
+        { x: 300, y: 120, n: "1" },
+        { x: 310, y: 310, n: "2" },
+        { x: 480, y: 145, n: "3" },
+        { x: 620, y: 235, n: "4" },
+      ];
+      const edges = [
+        [0, 1, true], [0, 2, false], [1, 3, true], [2, 3, false], [3, 4, true], [2, 4, false],
+      ];
+      const activeStep = Math.floor(sceneT * 4);
+      edges.forEach(([a, b, onPath], idx) => {
+        ctx.strokeStyle = onPath && activeStep >= 1 ? "#22d3ee" : "rgba(148, 163, 184, 0.35)";
+        ctx.lineWidth = onPath && activeStep >= 1 ? 3.5 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pts[a].x, pts[a].y);
+        ctx.lineTo(pts[b].x, pts[b].y);
+        ctx.stroke();
+      });
+      pts.forEach((p, i) => {
+        const visited = i <= activeStep + 1;
+        ctx.fillStyle = visited ? "#22d3ee" : "#334155";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = visited ? "#050814" : "#f8fafc";
+        ctx.font = "bold 14px monospace";
+        ctx.fillText(p.n, p.x - 4, p.y + 5);
+      });
+      ctx.fillStyle = "#a5f3fc";
+      ctx.font = "bold 14px monospace";
+      ctx.fillText("Dijkstra Shortest Path: 0 -> 1 -> 3 -> 4", 210, 380);
+    } else {
+      // Animated Bars + API Telemetry Flow for Web/Backend/E-Commerce apps
+      const labels = data.pipeline;
+      labels.forEach((lbl, idx) => {
+        const x = 60 + idx * 136;
+        const active = idx <= Math.floor(sceneT * labels.length);
+        ctx.fillStyle = active ? "rgba(99, 102, 241, 0.35)" : "rgba(30, 41, 59, 0.7)";
+        ctx.strokeStyle = active ? "#22d3ee" : "rgba(148, 163, 184, 0.25)";
+        ctx.lineWidth = 2;
+        ctx.fillRect(x, 175, 112, 64);
+        ctx.strokeRect(x, 175, 112, 64);
+        ctx.fillStyle = active ? "#f8fafc" : "#94a3b8";
+        ctx.font = "bold 12px monospace";
+        ctx.fillText(lbl.slice(0, 14), x + 8, 212);
+      });
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 15px monospace";
+      ctx.fillText("Status: 200 OK · Real-Time Execution", 220, 300);
+    }
+  } else {
+    // Scene 2: Stack & Architecture Summary with Chips
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.save();
+      ctx.globalAlpha = 0.25;
+      ctx.drawImage(img, 0, 0, w, h);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText(data.en.title, 44, 150);
+    ctx.fillStyle = "#22d3ee";
+    ctx.font = "bold 15px monospace";
+    ctx.fillText(data.chips.join("  ·  "), 44, 200);
+    ctx.fillStyle = "#a5f3fc";
+    ctx.font = "14px monospace";
+    ctx.fillText(data.repo, 44, 250);
+  }
+
+  // Top HUD Bar inside Canvas Video
+  ctx.fillStyle = "rgba(7, 11, 20, 0.82)";
+  ctx.fillRect(0, 0, w, 46);
+  ctx.fillStyle = "#22d3ee";
+  ctx.font = "bold 13px monospace";
+  ctx.fillText(`DEMO PREVIEW · SCENE ${sceneIdx + 1}/3`, 18, 28);
+  ctx.fillStyle = "#c7d2fe";
+  ctx.fillText(data.category, w - 250, 28);
+
+  if (demoScrubberFill) demoScrubberFill.style.width = `${(t / DEMO_DURATION) * 100}%`;
+  if (demoTime) demoTime.textContent = formatDemoTime(t);
+  if (demoCaption && data.videoScenes) {
+    const captions = data.videoScenes[currentLang] || data.videoScenes.en;
+    demoCaption.textContent = captions[sceneIdx] || "";
+  }
+}
+
+function stopDemoPlayback() {
+  demoPlaying = false;
+  if (demoRafId) cancelAnimationFrame(demoRafId);
+  demoRafId = null;
+  if (demoPlayBtn) demoPlayBtn.textContent = "▶";
+}
+
+function demoLoop(ts) {
+  if (!demoPlaying) return;
+  if (!demoLastTs) demoLastTs = ts;
+  const dt = (ts - demoLastTs) / 1000;
+  demoLastTs = ts;
+  demoElapsed += dt;
+  if (demoElapsed >= DEMO_DURATION) {
+    demoElapsed = 0;
+  }
+  drawDemoFrame(currentModalKey, demoElapsed);
+  demoRafId = requestAnimationFrame(demoLoop);
+}
+
+function startDemoPlayback(reset = false) {
+  if (reset) demoElapsed = 0;
+  demoPlaying = true;
+  demoLastTs = 0;
+  if (demoPlayBtn) demoPlayBtn.textContent = "⏸";
+  if (demoRafId) cancelAnimationFrame(demoRafId);
+  demoRafId = requestAnimationFrame(demoLoop);
+}
+
+function switchModalTab(tabName) {
+  modalTabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-modal-tab") === tabName));
+  if (modalArchPane) modalArchPane.classList.toggle("active", tabName === "arch");
+  if (modalVideoPane) modalVideoPane.classList.toggle("active", tabName === "video");
+  if (tabName === "video") {
+    drawDemoFrame(currentModalKey, demoElapsed);
+    startDemoPlayback(false);
+  } else {
+    stopDemoPlayback();
+  }
+}
+
+function openProjectModal(key, initialTab = "arch") {
   const data = projectArchitectures[key];
   if (!data || !projectModal) return;
+  currentModalKey = key;
+  demoElapsed = 0;
   const localized = data[currentLang];
 
   modalCategory.textContent = data.category;
@@ -961,19 +1313,58 @@ function openProjectModal(key) {
 
   projectModal.classList.add("open");
   projectModal.setAttribute("aria-hidden", "false");
+  switchModalTab(initialTab);
 }
 
 function closeProjectModal() {
   if (!projectModal) return;
+  stopDemoPlayback();
   projectModal.classList.remove("open");
   projectModal.setAttribute("aria-hidden", "true");
 }
 
 document.querySelectorAll(".arch-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    openProjectModal(btn.getAttribute("data-project"));
+    openProjectModal(btn.getAttribute("data-project"), "arch");
   });
 });
+
+document.querySelectorAll(".preview-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    openProjectModal(btn.getAttribute("data-project"), "video");
+  });
+});
+
+modalTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    switchModalTab(tab.getAttribute("data-modal-tab"));
+  });
+});
+
+if (demoPlayBtn) {
+  demoPlayBtn.addEventListener("click", () => {
+    if (demoPlaying) {
+      stopDemoPlayback();
+    } else {
+      startDemoPlayback(false);
+    }
+  });
+}
+
+if (demoReplayBtn) {
+  demoReplayBtn.addEventListener("click", () => {
+    startDemoPlayback(true);
+  });
+}
+
+if (demoScrubber) {
+  demoScrubber.addEventListener("click", (e) => {
+    const rect = demoScrubber.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    demoElapsed = ratio * DEMO_DURATION;
+    drawDemoFrame(currentModalKey, demoElapsed);
+  });
+}
 
 if (modalClose) modalClose.addEventListener("click", closeProjectModal);
 if (modalBackdrop) modalBackdrop.addEventListener("click", closeProjectModal);
