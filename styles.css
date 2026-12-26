@@ -372,8 +372,8 @@ section[id] {
 
 .avatar-neon-glow {
   position: relative;
-  width: 286px;
-  height: 264px;
+  width: 288px;
+  height: 266px;
   margin: 0 auto 1.35rem;
   border-radius: 28px;
   isolation: isolate;
@@ -382,11 +382,19 @@ section[id] {
 .avatar-neon-glow::after {
   content: "";
   position: absolute;
-  inset: -4px;
-  border-radius: 32px;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.55), rgba(99, 102, 241, 0.55), rgba(236, 72, 153, 0.45));
-  filter: blur(18px);
-  opacity: 0.78;
+  inset: -6px;
+  border-radius: 34px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(34, 211, 238, 0.85),
+    rgba(99, 102, 241, 0.35),
+    rgba(236, 72, 153, 0.85),
+    rgba(99, 102, 241, 0.35),
+    rgba(34, 211, 238, 0.85)
+  );
+  filter: blur(20px);
+  opacity: 0.85;
+  animation: pulseNeonGlow 2.4s ease-in-out infinite alternate;
   z-index: -1;
 }
 
@@ -395,26 +403,32 @@ section[id] {
   width: 100%;
   height: 100%;
   border-radius: 28px;
-  padding: 4px;
+  padding: 5px;
   overflow: hidden;
   display: grid;
   place-items: center;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
 }
 
 .avatar-neon-ring::before {
   content: "";
   position: absolute;
-  width: 160%;
-  height: 160%;
+  width: 180%;
+  height: 180%;
   background: conic-gradient(
     from 0deg,
-    #22d3ee,
-    #6366f1,
-    #a855f7,
-    #ec4899,
-    #22d3ee
+    transparent 0deg 50deg,
+    #22d3ee 95deg,
+    #ffffff 120deg,
+    #6366f1 155deg,
+    transparent 185deg 230deg,
+    #ec4899 275deg,
+    #ffffff 300deg,
+    #a855f7 335deg,
+    transparent 360deg
   );
-  animation: spinNeon 3.2s linear infinite;
+  animation: spinNeon 2.4s linear infinite;
   z-index: 0;
 }
 
@@ -423,16 +437,30 @@ section[id] {
   z-index: 1;
   width: 278px;
   height: 256px;
-  border-radius: 24px;
+  border-radius: 23px;
   object-fit: cover;
   object-position: 50% 25%;
-  border: 3px solid #070b14;
+  border: 2px solid #070b14;
   display: block;
 }
 
 @keyframes spinNeon {
+  from {
+    transform: rotate(0deg);
+  }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseNeonGlow {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.04);
   }
 }
 
