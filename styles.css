@@ -1117,6 +1117,7 @@ section[id] {
   overflow: hidden;
   background: #040711;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  direction: ltr;
 }
 
 .demo-canvas {
