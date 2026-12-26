@@ -310,6 +310,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="arch-btn" data-project="baseera" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <button type="button" class="preview-btn" data-project="baseera" data-i18n="viewPreview">معاينة فيديو ▶</button>
                 <a href="https://github.com/Tawfeekalhaddad/baseera-ai-navigation" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
               </div>
               <div class="project-preview">
@@ -336,6 +337,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="arch-btn" data-project="inventory" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <button type="button" class="preview-btn" data-project="inventory" data-i18n="viewPreview">معاينة فيديو ▶</button>
                 <a href="https://github.com/Tawfeekalhaddad/khair-baladna-inventory" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
               </div>
               <div class="project-preview">
@@ -363,6 +365,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="arch-btn" data-project="network" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <button type="button" class="preview-btn" data-project="network" data-i18n="viewPreview">معاينة فيديو ▶</button>
                 <a href="https://github.com/Tawfeekalhaddad/enterprise-network-simulation" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
               </div>
               <div class="project-preview">
@@ -389,6 +392,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="arch-btn" data-project="devlaunch" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <button type="button" class="preview-btn" data-project="devlaunch" data-i18n="viewPreview">معاينة فيديو ▶</button>
                 <a href="https://github.com/Tawfeekalhaddad/devlaunch-velora-platform" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
               </div>
               <div class="project-preview">
@@ -415,6 +419,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="arch-btn" data-project="shopcore" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <button type="button" class="preview-btn" data-project="shopcore" data-i18n="viewPreview">معاينة فيديو ▶</button>
                 <a href="https://github.com/Tawfeekalhaddad/shopcore-nextjs-ecommerce" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
               </div>
               <div class="project-preview">
@@ -441,6 +446,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="arch-btn" data-project="algopulse" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <button type="button" class="preview-btn" data-project="algopulse" data-i18n="viewPreview">معاينة فيديو ▶</button>
                 <a href="https://github.com/Tawfeekalhaddad/algopulse-cpp-python" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
               </div>
               <div class="project-preview">
@@ -579,16 +585,36 @@
         </div>
         <button type="button" id="modalClose" class="modal-close-btn" aria-label="Close modal">✕</button>
       </div>
-      <p id="modalSummary" class="arch-modal-summary"></p>
-      <div class="arch-pipeline-wrap">
-        <h4 data-i18n="modalPipelineTitle">مخطط تدفق النظام (System Pipeline)</h4>
-        <div id="modalPipeline" class="arch-pipeline"></div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-modal-tab="arch" data-i18n="tabArch">المعمارية الهندسية</button>
+        <button type="button" class="modal-tab" data-modal-tab="video" data-i18n="tabVideo">فيديو الوصف والمعاينة ▶</button>
       </div>
-      <div class="arch-highlights-wrap">
-        <h4 data-i18n="modalHighlightsTitle">أبرز التفاصيل الهندسية</h4>
-        <ul id="modalHighlights" class="arch-highlights"></ul>
+      <div id="modalArchPane" class="modal-pane active">
+        <p id="modalSummary" class="arch-modal-summary"></p>
+        <div class="arch-pipeline-wrap">
+          <h4 data-i18n="modalPipelineTitle">مخطط تدفق النظام (System Pipeline)</h4>
+          <div id="modalPipeline" class="arch-pipeline"></div>
+        </div>
+        <div class="arch-highlights-wrap">
+          <h4 data-i18n="modalHighlightsTitle">أبرز التفاصيل الهندسية</h4>
+          <ul id="modalHighlights" class="arch-highlights"></ul>
+        </div>
+        <div id="modalChips" class="chip-list"></div>
       </div>
-      <div id="modalChips" class="chip-list"></div>
+      <div id="modalVideoPane" class="modal-pane">
+        <div class="video-player-shell">
+          <canvas id="demoCanvas" width="760" height="428" class="demo-canvas"></canvas>
+          <div class="video-controls">
+            <button type="button" id="demoPlayBtn" class="video-ctrl-btn" aria-label="Play or pause">⏸</button>
+            <button type="button" id="demoReplayBtn" class="video-ctrl-btn" aria-label="Replay">↺</button>
+            <div id="demoScrubber" class="video-scrubber" role="slider" aria-label="Video progress">
+              <div id="demoScrubberFill" class="video-scrubber-fill"></div>
+            </div>
+            <span id="demoTime" class="video-time">00:00 / 00:12</span>
+          </div>
+        </div>
+        <p id="demoCaption" class="demo-caption"></p>
+      </div>
       <div class="modal-footer-actions">
         <a id="modalRepoLink" href="https://github.com/Tawfeekalhaddad" target="_blank" rel="noreferrer" class="btn btn-primary" data-i18n="openRepo">فتح المستودع على GitHub ↗</a>
       </div>
