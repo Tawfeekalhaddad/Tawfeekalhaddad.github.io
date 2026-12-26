@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Tawfik Al-Haddad | CS Student & Software Engineer specializing in C, C++, Python, Backend Development, and AI Computer Vision solutions for scalable systems."
+  />
+  <title data-i18n="metaTitle">توفيق الحداد | مهندس برمجيات ومطور ذكاء اصطناعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="bg3d" class="bg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span data-i18n="brandName">توفيق الحداد</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about" data-i18n="navAbout">نبذة عني</a>
+        <a href="#skills" data-i18n="navSkills">المهارات</a>
+        <a href="#engineering" data-i18n="navEngineering">المختبر البرمجي</a>
+        <a href="#projects" data-i18n="navProjects">المشاريع</a>
+        <a href="#experience" data-i18n="navExperience">الخبرات</a>
+        <a href="#certifications" data-i18n="navCerts">الشهادات</a>
+        <a href="#contact" data-i18n="navContact">تواصل معي</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">
+          EN
+        </button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title hero-title-top">
+            <span class="hero-greeting-inline" data-i18n="heroGreeting">مرحباً، أنا</span>
+            <span class="gradient-text hero-name-nowrap" data-i18n="heroName">توفيق الحداد</span>
+          </h1>
+          <div class="status-pill">
+            <span class="pulse"></span>
+            <span data-i18n="heroBadge">القاهرة، مصر — متاح لفرص هندسة البرمجيات والذكاء الاصطناعي</span>
+          </div>
+          <p class="hero-headline" data-i18n="heroHeadline">
+            Software Engineer | CS Student | AI &amp; Backend Developer
+          </p>
+          <p class="hero-subtitle" data-i18n="heroRole">
+            طالب علوم حاسب ومهندس برمجيات متخصص في تطوير مواقع وتطبيقات الويب (HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Node.js, PHP, Python, SQL) ولغات C و &#x2066;C++&#x2069; وحلول الذكاء الاصطناعي لبناء أنظمة قابلة للتوسع.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" data-i18n="heroBtnProjects">استعرض المشاريع البرمجية</a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="heroBtnContact">تواصل معي</a>
+            <a href="https://github.com/Tawfeekalhaddad" target="_blank" rel="noreferrer" class="btn btn-ghost">GitHub ↗</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>HNU</strong>
+              <span data-i18n="statEdu">كلية علوم الحاسب وتكنولوجيا المعلومات</span>
+            </div>
+            <div class="stat-item">
+              <strong>AI &amp; CV</strong>
+              <span data-i18n="statAI">YOLO · Visual SLAM · OCR</span>
+            </div>
+            <div class="stat-item">
+              <strong>ICPC &amp; GDGoC</strong>
+              <span data-i18n="statComm">البرمجة التنافسية ومجتمعات المطورين</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap">
+          <div class="profile-card glass">
+            <div class="avatar-neon-glow">
+              <div class="avatar-neon-ring">
+                <img
+                  src="assets/tawfik.jpg?v=5"
+                  alt="Tawfik Al-Haddad"
+                  class="profile-avatar-img"
+                />
+              </div>
+            </div>
+            <h2 data-i18n="heroName">توفيق الحداد</h2>
+            <p class="profile-role-badge" data-i18n="cardTitle">ملف المهندس البرمجي</p>
+            <p class="terminal-line" data-i18n="cardDesc">
+              &gt; التركيز: هندسة البرمجيات، الباك إند، قواعد البيانات، وأنظمة الرؤية الحاسوبية.
+            </p>
+            <div class="card-tags">
+              <span>HTML5 / CSS3</span>
+              <span>JS / TypeScript</span>
+              <span>React / Next.js</span>
+              <span>Node.js / PHP</span>
+              <span>Python / SQL</span>
+              <span>C / C++</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="aboutEyebrow">من أنا</span>
+          <h2 class="section-title" data-i18n="aboutTitle">نبذة عني والتعليم</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card glass">
+            <h3 data-i18n="aboutSub">الخلفية البرمجية</h3>
+            <p data-i18n="aboutP1">
+              أنا توفيق محمود توفيق (توفيق محمود الحداد)، طالب في كلية علوم الحاسب وتكنولوجيا المعلومات بجامعة حلوان الأهلية (HNU). أتخصص في هندسة البرمجيات وتطوير الويب المتكامل (Full-Stack) باستخدام HTML5 و CSS3 و JavaScript (ES6+) و TypeScript و React و Next.js و Tailwind CSS، إلى جانب Node.js و Express و PHP (Laravel) و Python (Django / FastAPI) و &#x2066;C#&#x2069; / .NET، ولغات C و &#x2066;C++&#x2069; وحلول الرؤية الحاسوبية بالذكاء الاصطناعي.
+            </p>
+            <p data-i18n="aboutP2">
+              أعمل على بناء قواعد بيانات ومواقع عالية الأداء باستخدام MySQL و PostgreSQL و MongoDB و Firebase، وتصميم واجهات برمجة التطبيقات REST APIs و GraphQL، مع تطبيق مبادئ هياكل البيانات والخوارزميات والشبكات في مشاريع حقيقية تخدم المستخدمين والمؤسسات.
+            </p>
+          </div>
+
+          <div class="about-card glass">
+            <h3 data-i18n="eduTitle">التعليم والأنشطة الطلابية</h3>
+            <p class="edu-school" data-i18n="eduUni">جامعة حلوان الأهلية (Helwan National University - HNU)</p>
+            <p class="edu-faculty" data-i18n="eduFaculty">كلية علوم الحاسب وتكنولوجيا المعلومات — طالب جامعي</p>
+            <div class="chip-list">
+              <span>ICPC Competitive Programming</span>
+              <span>GDGoC Member</span>
+              <span>OOP &amp; Algorithms</span>
+              <span>Enterprise Networking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="skillsEyebrow">المكدس التقني</span>
+          <h2 class="section-title" data-i18n="skillsTitle">المهارات البرمجية والأنظمة</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card glass">
+            <h3 data-i18n="skillCat1">لغات البرمجة والباك إند</h3>
+            <p data-i18n="skillCat1Desc">بناء المنطق الخلفي، واجهات البرمجة، وإدارة قواعد البيانات.</p>
+            <div class="chip-list">
+              <span>C</span>
+              <span>C++</span>
+              <span>Python</span>
+              <span>Django / FastAPI</span>
+              <span>NumPy</span>
+              <span>JavaScript (ES6+)</span>
+              <span>TypeScript</span>
+              <span>Node.js / Express</span>
+              <span>PHP / Laravel</span>
+              <span>C# / .NET</span>
+              <span>SQL (MySQL / PostgreSQL)</span>
+              <span>MongoDB</span>
+              <span>Firebase</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass">
+            <h3 data-i18n="skillCat2">الذكاء الاصطناعي والرؤية الحاسوبية</h3>
+            <p data-i18n="skillCat2Desc">تطوير نماذج الإدراك البصري والملاحة الذكية.</p>
+            <div class="chip-list">
+              <span>Computer Vision</span>
+              <span>YOLO</span>
+              <span>OCR</span>
+              <span>Visual SLAM</span>
+              <span>Vision-Language Models</span>
+              <span>Google AI Studio</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass">
+            <h3 data-i18n="skillCat3">الواجهات والموبايل</h3>
+            <p data-i18n="skillCat3Desc">تطوير واجهات حديثة متجاوبة وتطبيقات متعددة المنصات.</p>
+            <div class="chip-list">
+              <span>HTML5</span>
+              <span>CSS3 / SASS</span>
+              <span>React</span>
+              <span>Next.js</span>
+              <span>React Native</span>
+              <span>Tailwind CSS</span>
+              <span>Bootstrap</span>
+              <span>REST APIs &amp; GraphQL</span>
+              <span>Stripe Integration</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass">
+            <h3 data-i18n="skillCat4">الأنظمة والشبكات والأدوات</h3>
+            <p data-i18n="skillCat4Desc">إدارة بيئات لينكس ومحاكاة الشبكات والتحكم في الإصدارات.</p>
+            <div class="chip-list">
+              <span>Linux (Ubuntu, Fedora, Pop!_OS)</span>
+              <span>VirtualBox</span>
+              <span>Git &amp; GitHub</span>
+              <span>VS Code</span>
+              <span>Cisco Packet Tracer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="engEyebrow">تجربة برمجية تفاعلية</span>
+          <h2 class="section-title" data-i18n="engTitle">المختبر البرمجي والطرفية (Dev Lab)</h2>
+        </div>
+
+        <div class="dev-lab-grid">
+          <div class="terminal-window glass reveal">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="window-title">tawfik@hnu-linux: ~</span>
+              <span class="window-tag">bash</span>
+            </div>
+            <div id="termOutput" class="terminal-output" aria-live="polite"></div>
+            <div class="terminal-quick-cmds">
+              <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cmd-chip" data-cmd="stack">stack</button>
+              <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
+              <button type="button" class="cmd-chip" data-cmd="icpc">icpc</button>
+              <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+            </div>
+            <form id="termForm" class="terminal-input-row">
+              <span class="term-prompt">$</span>
+              <input
+                id="termInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Type a command (help, whoami, stack, projects, icpc)..."
+                aria-label="Terminal command input"
+              />
+            </form>
+          </div>
+
+          <div class="code-window glass reveal">
+            <div class="window-bar">
+              <div class="code-tabs" role="tablist">
+                <button type="button" class="code-tab active" data-snippet="cpp">C++ · ICPC</button>
+                <button type="button" class="code-tab" data-snippet="python">Python · YOLO</button>
+                <button type="button" class="code-tab" data-snippet="cisco">Cisco · Network</button>
+              </div>
+              <button type="button" id="copyCodeBtn" class="copy-code-btn" data-i18n="copyCode">نسخ</button>
+            </div>
+            <pre class="code-pre"><code id="codeDisplay"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head projects-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="projectsEyebrow">مشاريع هندسية مختارة</span>
+            <h2 class="section-title" data-i18n="projectsTitle">أبرز المشاريع البرمجية</h2>
+          </div>
+          <div class="filter-group" role="group" aria-label="Project filters">
+            <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
+            <button class="filter-btn" data-filter="ai" data-i18n="filterAI">ذكاء اصطناعي</button>
+            <button class="filter-btn" data-filter="fullstack" data-i18n="filterFullstack">ويب وباك إند</button>
+            <button class="filter-btn" data-filter="network" data-i18n="filterNetwork">شبكات</button>
+            <button class="filter-btn" data-filter="algorithms" data-i18n="filterAlgos">خوارزميات و C++</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card glass tilt-3d reveal" data-category="ai">
+            <div class="project-body">
+              <div class="project-badge-row">
+                <span class="project-tag-pill">AI &amp; Vision</span>
+                <span class="project-date-pill">June 2026</span>
+              </div>
+              <h3 data-i18n="proj1Title">بصيرة (Baseera) – نظام ملاحة داخلي بالذكاء الاصطناعي</h3>
+              <p data-i18n="proj1Desc">
+                تصميم معمارية نظام ملاحة داخلي ذكي لخدمة المكفوفين يجمع بين YOLO للرؤية الحاسوبية، وOCR، وVisual SLAM، وBLE Beacons، ونماذج Vision-Language.
+              </p>
+              <div class="chip-list">
+                <span>Python</span>
+                <span>YOLO</span>
+                <span>OCR</span>
+                <span>Visual SLAM</span>
+                <span>BLE Beacons</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="arch-btn" data-project="baseera" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <a href="https://github.com/Tawfeekalhaddad/baseera-ai-navigation" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
+              </div>
+              <div class="project-preview">
+                <img src="assets/proj-baseera.jpg" alt="Baseera AI Indoor Navigation Preview" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt-3d reveal" data-category="fullstack">
+            <div class="project-body">
+              <div class="project-badge-row">
+                <span class="project-tag-pill">Web &amp; Backend</span>
+                <span class="project-date-pill">Jun – Dec 2026</span>
+              </div>
+              <h3 data-i18n="proj2Title">نظام إدارة المخازن والأنشطة – جمعية خير بلدنا</h3>
+              <p data-i18n="proj2Desc">
+                بناء ونشر تطبيق ويب لإدارة المخزون والأنشطة ومتابعة العمليات اللوجستية وتقارير النواقص الحرجة للمخازن.
+              </p>
+              <div class="chip-list">
+                <span>Web App</span>
+                <span>Database</span>
+                <span>Inventory Logic</span>
+                <span>Whacka</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="arch-btn" data-project="inventory" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <a href="https://github.com/Tawfeekalhaddad/khair-baladna-inventory" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
+              </div>
+              <div class="project-preview">
+                <img src="assets/proj-inventory.jpg" alt="Khair Baladna Inventory System Preview" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt-3d reveal" data-category="network">
+            <div class="project-body">
+              <div class="project-badge-row">
+                <span class="project-tag-pill">Enterprise Network</span>
+                <span class="project-date-pill">Dec 2026</span>
+              </div>
+              <h3 data-i18n="proj3Title">محاكاة شبكة مؤسسية متعددة الفروع</h3>
+              <p data-i18n="proj3Desc">
+                تصميم وتنفيذ محاكاة شبكة مؤسسية على Cisco Packet Tracer تشمل مقراً رئيسياً و3 فروع باستخدام VLANs وDHCP وRIPv2 وSSH.
+              </p>
+              <div class="chip-list">
+                <span>Cisco Packet Tracer</span>
+                <span>VLANs</span>
+                <span>DHCP</span>
+                <span>RIPv2</span>
+                <span>SSH</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="arch-btn" data-project="network" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <a href="https://github.com/Tawfeekalhaddad/enterprise-network-simulation" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
+              </div>
+              <div class="project-preview">
+                <img src="assets/proj-network.jpg" alt="Enterprise Network Topology Preview" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt-3d reveal" data-category="fullstack">
+            <div class="project-body">
+              <div class="project-badge-row">
+                <span class="project-tag-pill">Full-Stack &amp; Mobile</span>
+                <span class="project-date-pill">Apr – Jun 2026</span>
+              </div>
+              <h3 data-i18n="proj4Title">DevLaunch AI &amp; VELORA ENTERPRISE</h3>
+              <p data-i18n="proj4Desc">
+                بناء نماذج أولية ومعماريات برمجية متكاملة لتطبيقات الويب والموبايل مع المصادقة السحابية وبوابات الدفع.
+              </p>
+              <div class="chip-list">
+                <span>React</span>
+                <span>React Native</span>
+                <span>Firebase</span>
+                <span>Stripe</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="arch-btn" data-project="devlaunch" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <a href="https://github.com/Tawfeekalhaddad/devlaunch-velora-platform" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
+              </div>
+              <div class="project-preview">
+                <img src="assets/proj-devlaunch.jpg" alt="DevLaunch AI and Velora Enterprise Preview" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt-3d reveal" data-category="fullstack">
+            <div class="project-body">
+              <div class="project-badge-row">
+                <span class="project-tag-pill">Next.js &amp; Stripe</span>
+                <span class="project-date-pill">2026</span>
+              </div>
+              <h3 data-i18n="proj5Title">ShopCore – متجر إلكتروني متكامل بـ Next.js و Stripe</h3>
+              <p data-i18n="proj5Desc">
+                منصة تجارة إلكترونية حديثة مبنية بـ Next.js App Router و TypeScript و Tailwind CSS مع سلة مشتريات فورية وبوابة دفع Stripe.
+              </p>
+              <div class="chip-list">
+                <span>Next.js</span>
+                <span>TypeScript</span>
+                <span>Tailwind CSS</span>
+                <span>Stripe API</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="arch-btn" data-project="shopcore" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <a href="https://github.com/Tawfeekalhaddad/shopcore-nextjs-ecommerce" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
+              </div>
+              <div class="project-preview">
+                <img src="assets/proj-shopcore.jpg" alt="ShopCore Next.js E-Commerce Preview" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt-3d reveal" data-category="algorithms">
+            <div class="project-body">
+              <div class="project-badge-row">
+                <span class="project-tag-pill">C++17 &amp; Python</span>
+                <span class="project-date-pill">2026</span>
+              </div>
+              <h3 data-i18n="proj6Title">AlgoPulse – مكتبة خوارزميات وهياكل بيانات (ICPC)</h3>
+              <p data-i18n="proj6Desc">
+                مكتبة برمجة تنافسية وخوارزميات رسوم بيانية وهياكل بيانات بلغة C++17 و Python (Dijkstra، DSU، Knapsack، Trie) مع اختبارات تلقائية.
+              </p>
+              <div class="chip-list">
+                <span>C++17</span>
+                <span>Python</span>
+                <span>Dijkstra &amp; DSU</span>
+                <span>Dynamic Programming</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="arch-btn" data-project="algopulse" data-i18n="viewArch">عرض المعمارية الهندسية ↗</button>
+                <a href="https://github.com/Tawfeekalhaddad/algopulse-cpp-python" target="_blank" rel="noreferrer" class="repo-link-btn">GitHub ↗</a>
+              </div>
+              <div class="project-preview">
+                <img src="assets/proj-algopulse.jpg" alt="AlgoPulse C++ and Python Algorithms Preview" loading="lazy" />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="expEyebrow">الخبرة العملية والقيادة التقنية</span>
+          <h2 class="section-title" data-i18n="expTitle">الخبرات البرمجية</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item glass">
+            <span class="timeline-date" data-i18n="exp1Date">حاليًا (وTeam Leader سابقًا)</span>
+            <h3 data-i18n="exp1Role">مبرمج ومدير مخازن (Programmer &amp; Warehouse Manager)</h3>
+            <p class="timeline-org" data-i18n="exp1Org">جمعية خير بلدنا للتنمية المستدامة</p>
+            <p data-i18n="exp1Desc">
+              تطوير وإدارة تطبيقات ويب لإدارة المخزون والأنشطة، ومتابعة تقارير النواقص الحرجة للمخازن وتحسين تدفق البيانات التشغيلية.
+            </p>
+          </article>
+
+          <article class="timeline-item glass">
+            <span class="timeline-date" data-i18n="exp2Date">عمل حر (Freelance)</span>
+            <h3 data-i18n="exp2Role">مطور برمجيات وتطبيقات ويب (Freelance Software Developer)</h3>
+            <p class="timeline-org" data-i18n="exp2Org">مشاريع برمجية مستقلة</p>
+            <p data-i18n="exp2Desc">
+              تنفيذ مشاريع برمجية وحلول ويب وقواعد بيانات مخصصة باستخدام React وNode.js وPython وSQL وFirebase.
+            </p>
+          </article>
+
+          <article class="timeline-item glass">
+            <span class="timeline-date" data-i18n="exp3Date">نشاط مجتمعي وتقني</span>
+            <h3 data-i18n="exp3Role">عضو ومشارك في مجتمعات البرمجة</h3>
+            <p class="timeline-org" data-i18n="exp3Org">ICPC &amp; Google Developer Groups on Campus (GDGoC - HNU)</p>
+            <p data-i18n="exp3Desc">
+              المشاركة في حل المسائل الخوارزمية (Competitive Programming) وفعاليات المطورين وبناء حلول الذكاء الاصطناعي.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="certsEyebrow">التدريب والاعتمادات</span>
+          <h2 class="section-title" data-i18n="certsTitle">الشهادات والبرامج التقنية</h2>
+        </div>
+
+        <div class="certs-grid">
+          <article class="cert-card glass">
+            <span class="cert-badge">2026</span>
+            <h3 data-i18n="cert1Title">سفراء الذكاء الاصطناعي (AI Ambassadors) – الدفعة 11</h3>
+            <p data-i18n="cert1Org">المعهد القومي للاتصالات (NTI) ووزارة الاتصالات وتكنولوجيا المعلومات (MCIT)</p>
+          </article>
+
+          <article class="cert-card glass">
+            <span class="cert-badge">Sep – Oct 2026</span>
+            <h3 data-i18n="cert2Title">HCIA-AI V4.0</h3>
+            <p data-i18n="cert2Org">Huawei Academy</p>
+          </article>
+
+          <article class="cert-card glass">
+            <span class="cert-badge">Mar 2026</span>
+            <h3 data-i18n="cert3Title">Java Basics &amp; Object-Oriented Programming (OOP)</h3>
+            <p data-i18n="cert3Org">اتعلم ببساطة (Learn Simply)</p>
+          </article>
+
+          <article class="cert-card glass">
+            <span class="cert-badge">Sep – Oct 2026</span>
+            <h3 data-i18n="cert4Title">Find Your Freelance Fit</h3>
+            <p data-i18n="cert4Org">Mahara-Tech (ITI)</p>
+          </article>
+
+          <article class="cert-card glass cert-wide">
+            <span class="cert-badge">Tech Events 2026</span>
+            <h3 data-i18n="cert5Title">مشاركات وفعاليات تقنية</h3>
+            <p data-i18n="cert5Org">
+              Google I/O Extended Cairo 2026 · Build with AI - Masr Edition · Start Summit 2026 · تنظيم النسخة الأولى من NexHire Summit في CIC الشيخ زايد (يوليو 2026)
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-eyebrow" data-i18n="contactEyebrow">تواصل مباشر</span>
+          <h2 class="section-title" data-i18n="contactTitle">تواصل معي</h2>
+          <p data-i18n="contactDesc">
+            متاح لمناقشة فرص العمل، التدريب، أو التعاون في مشاريع هندسة البرمجيات والذكاء الاصطناعي.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:tawfeekalhaddad20@gmail.com" class="contact-link glass">tawfeekalhaddad20@gmail.com</a>
+            <a href="tel:01021064368" class="contact-link glass">01021064368</a>
+            <a href="https://github.com/Tawfeekalhaddad" target="_blank" rel="noreferrer" class="contact-link glass">GitHub: Tawfeekalhaddad</a>
+            <a href="https://www.linkedin.com/in/tawfik-al-haddad-2006a22" target="_blank" rel="noreferrer" class="contact-link glass">LinkedIn</a>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form glass" action="https://formsubmit.co/tawfeekalhaddad20@gmail.com" method="POST">
+          <div class="form-group">
+            <label for="nameInput" data-i18n="formName">الاسم</label>
+            <input id="nameInput" name="name" type="text" required placeholder="الاسم الكامل" data-i18n-placeholder="formNamePh" />
+          </div>
+          <div class="form-group">
+            <label for="emailInput" data-i18n="formEmail">البريد الإلكتروني</label>
+            <input id="emailInput" name="email" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="msgInput" data-i18n="formMsg">الرسالة</label>
+            <textarea id="msgInput" name="message" rows="4" required placeholder="اكتب تفاصيل المشروع أو الفرصة..." data-i18n-placeholder="formMsgPh"></textarea>
+          </div>
+          <button id="submitBtn" type="submit" class="btn btn-primary full-width" data-i18n="formSubmit">إرسال الرسالة</button>
+          <p id="formToast" class="form-toast" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="projectModal" class="arch-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="arch-modal-backdrop" id="modalBackdrop"></div>
+    <div class="arch-modal-card glass">
+      <div class="arch-modal-header">
+        <div>
+          <span id="modalCategory" class="project-tag-pill"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button type="button" id="modalClose" class="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <p id="modalSummary" class="arch-modal-summary"></p>
+      <div class="arch-pipeline-wrap">
+        <h4 data-i18n="modalPipelineTitle">مخطط تدفق النظام (System Pipeline)</h4>
+        <div id="modalPipeline" class="arch-pipeline"></div>
+      </div>
+      <div class="arch-highlights-wrap">
+        <h4 data-i18n="modalHighlightsTitle">أبرز التفاصيل الهندسية</h4>
+        <ul id="modalHighlights" class="arch-highlights"></ul>
+      </div>
+      <div id="modalChips" class="chip-list"></div>
+      <div class="modal-footer-actions">
+        <a id="modalRepoLink" href="https://github.com/Tawfeekalhaddad" target="_blank" rel="noreferrer" class="btn btn-primary" data-i18n="openRepo">فتح المستودع على GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerCopy">© 2026 توفيق الحداد — القاهرة، مصر</p>
+      <a href="#hero" data-i18n="backToTop">العودة للأعلى ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
