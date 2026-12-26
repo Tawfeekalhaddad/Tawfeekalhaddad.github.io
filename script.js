@@ -103,7 +103,8 @@ const translations = {
     formSubmit: "إرسال الرسالة",
     formSending: "جاري إرسال الرسالة...",
     formSent: "تم إرسال رسالتك إلى البريد الإلكتروني بنجاح! سأرد عليك في أقرب وقت.",
-    formError: "تعذر الإرسال التلقائي حالياً (قد يتطلب النشر على استضافة حية). يمكنك الإرسال مباشرة إلى tawfeekalhaddad20@gmail.com.",
+    formMailto: "تم تجهيز رسالتك وفتح تطبيق البريد لإرسالها مباشرة إلى tawfeekalhaddad20@gmail.com.",
+    formMailtoBtn: "إرسال عبر تطبيق البريد الآن ↗",
     footerCopy: "© 2026 توفيق الحداد — القاهرة، مصر",
     backToTop: "العودة للأعلى ↑",
   },
@@ -215,7 +216,8 @@ const translations = {
     formSubmit: "Send Message",
     formSending: "Sending message...",
     formSent: "Your message has been sent to Tawfik's email! I'll get back to you soon.",
-    formError: "Could not send automatically right now (may require live hosting). Please email tawfeekalhaddad20@gmail.com directly.",
+    formMailto: "Your message is ready — opening your email app to send directly to tawfeekalhaddad20@gmail.com.",
+    formMailtoBtn: "Send via Email App Now ↗",
     footerCopy: "© 2026 Tawfik Al-Haddad — Cairo, Egypt",
     backToTop: "Back to top ↑",
   },
@@ -280,12 +282,37 @@ const contactForm = document.getElementById("contactForm");
 const formToast = document.getElementById("formToast");
 const submitBtn = document.getElementById("submitBtn");
 
+function buildMailtoHref(name, email, message) {
+  const subject = encodeURIComponent(`Portfolio Message from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+  return `mailto:tawfeekalhaddad20@gmail.com?subject=${subject}&body=${body}`;
+}
+
+function triggerMailtoFallback(name, email, message, dict) {
+  const href = buildMailtoHref(name, email, message);
+  formToast.classList.remove("error");
+  formToast.textContent = dict.formMailto + " ";
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = dict.formMailtoBtn;
+  link.style.color = "#22d3ee";
+  link.style.textDecoration = "underline";
+  formToast.appendChild(link);
+  window.location.href = href;
+}
+
 contactForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const dict = translations[currentLang];
   const name = document.getElementById("nameInput").value.trim();
   const email = document.getElementById("emailInput").value.trim();
   const message = document.getElementById("msgInput").value.trim();
+
+  if (window.location.protocol === "file:") {
+    triggerMailtoFallback(name, email, message, dict);
+    contactForm.reset();
+    return;
+  }
 
   formToast.classList.remove("error");
   formToast.textContent = dict.formSending;
@@ -312,11 +339,12 @@ contactForm.addEventListener("submit", async (e) => {
       formToast.textContent = dict.formSent;
       contactForm.reset();
     } else {
-      throw new Error(data.message || "Form submission error");
+      triggerMailtoFallback(name, email, message, dict);
+      contactForm.reset();
     }
   } catch (err) {
-    formToast.classList.add("error");
-    formToast.textContent = dict.formError;
+    triggerMailtoFallback(name, email, message, dict);
+    contactForm.reset();
   } finally {
     submitBtn.disabled = false;
   }
