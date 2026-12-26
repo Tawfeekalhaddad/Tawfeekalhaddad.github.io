@@ -1038,6 +1038,8 @@ function formatDemoTime(sec) {
 function drawDemoFrame(key, t) {
   if (!demoCanvas) return;
   const ctx = demoCanvas.getContext("2d");
+  ctx.direction = "ltr";
+  ctx.textAlign = "left";
   const w = demoCanvas.width;
   const h = demoCanvas.height;
   const data = projectArchitectures[key];
