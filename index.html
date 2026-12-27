@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
@@ -40,10 +40,59 @@
       </nav>
 
       <div class="nav-actions">
-        <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch theme">☀️</button>
-        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">
-          EN
-        </button>
+        <div id="settingsWrap" class="settings-wrap">
+          <button
+            id="settingsBtn"
+            class="settings-trigger-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="settingsDropdown"
+          >
+            <span aria-hidden="true">⚙️</span>
+            <span data-i18n="settingsLabel">القائمة</span>
+          </button>
+          <div id="settingsDropdown" class="settings-dropdown glass" aria-hidden="true">
+            <div class="settings-header" data-i18n="settingsTitle">تخصيص الموقع والتحكم</div>
+
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="setLang">اللغة</span>
+              <div class="segmented-ctrl">
+                <button type="button" id="langArBtn" class="seg-btn active" data-lang="ar">العربية</button>
+                <button type="button" id="langEnBtn" class="seg-btn" data-lang="en">EN</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="setTheme">المظهر</span>
+              <div class="segmented-ctrl">
+                <button type="button" id="themeDarkBtn" class="seg-btn active" data-theme-val="dark" data-i18n="themeDark">🌙 داكن</button>
+                <button type="button" id="themeLightBtn" class="seg-btn" data-theme-val="light" data-i18n="themeLight">☀️ فاتح</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="setVoice">صوت الشرح</span>
+              <button type="button" id="menuVoiceBtn" class="menu-toggle-pill active" data-i18n="voiceOn">🔊 شرح صوتي</button>
+            </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="set3d">تأثيرات 3D</span>
+              <button type="button" id="fx3dToggle" class="menu-toggle-pill active" data-i18n="fxOn">✨ مفعّلة</button>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <a
+              href="https://github.com/Tawfeekalhaddad/Tawfeekalhaddad.github.io/archive/refs/heads/main.zip"
+              target="_blank"
+              rel="noreferrer"
+              class="settings-download-link"
+              data-i18n="downloadSite"
+            >
+              ⬇ تحميل نسخة الموقع (ZIP)
+            </a>
+          </div>
+        </div>
         <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle menu">
           <span></span><span></span>
         </button>
@@ -640,6 +689,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
