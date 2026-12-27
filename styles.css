@@ -497,109 +497,49 @@ html[data-fx="off"] .bg-3d-canvas {
 
 .avatar-neon-glow {
   position: relative;
-  width: 256px;
-  height: 306px;
+  width: 280px;
+  height: 280px;
   margin: 0 auto 1.35rem;
-  border-radius: 50%;
   isolation: isolate;
 }
 
 .avatar-neon-glow::after {
   content: "";
   position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(0, 245, 212, 0.55),
-    rgba(59, 130, 246, 0.35),
-    rgba(255, 0, 127, 0.55),
-    rgba(168, 85, 247, 0.35),
-    rgba(0, 245, 212, 0.55)
-  );
+  inset: -4px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4, #10b981);
   filter: blur(18px);
-  opacity: 0.55;
-  animation: pulseNeonGlow 2.6s ease-in-out infinite alternate;
+  opacity: 0.32;
+  animation: morphBlob 9s ease-in-out infinite, pulseNeonGlow 4s ease-in-out infinite alternate;
   z-index: -1;
 }
 
-.neon-line-outer {
+.avatar-blob-ring {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  padding: 2px;
+  padding: 4px;
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: rgba(148, 163, 184, 0.14);
+  border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%;
+  animation: morphBlob 9s ease-in-out infinite;
 }
 
-.neon-line-outer::before {
+.avatar-blob-ring::before {
   content: "";
   position: absolute;
-  width: 190%;
-  height: 190%;
+  width: 160%;
+  height: 160%;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 35deg,
-    #00f5d4 75deg,
-    #ffffff 100deg,
-    #38bdf8 130deg,
-    transparent 165deg 215deg,
-    #00f5d4 255deg,
-    #ffffff 280deg,
-    #6366f1 310deg,
-    transparent 345deg 360deg
+    #3b82f6,
+    #06b6d4,
+    #10b981,
+    #06b6d4,
+    #3b82f6
   );
-  animation: spinNeon 2.8s linear infinite;
-  z-index: 0;
-}
-
-.neon-spacer {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  border-radius: 50%;
-  padding: 4px;
-  background: var(--bg);
-}
-
-.avatar-neon-ring {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  border-radius: 50%;
-  padding: 2px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: rgba(148, 163, 184, 0.12);
-}
-
-.avatar-neon-ring::before {
-  content: "";
-  position: absolute;
-  width: 190%;
-  height: 190%;
-  background: conic-gradient(
-    from 90deg,
-    transparent 0deg 35deg,
-    #ff007f 75deg,
-    #ffffff 100deg,
-    #d946ef 130deg,
-    transparent 165deg 215deg,
-    #ff007f 255deg,
-    #ffffff 280deg,
-    #a855f7 310deg,
-    transparent 345deg 360deg
-  );
-  animation: spinNeon 3.4s linear infinite reverse;
+  animation: spinNeon 10s linear infinite;
   z-index: 0;
 }
 
@@ -608,11 +548,25 @@ html[data-fx="off"] .bg-3d-canvas {
   z-index: 1;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%;
   object-fit: cover;
   object-position: 50% 22%;
-  border: 1px solid var(--bg);
   display: block;
+  animation: morphBlob 9s ease-in-out infinite;
+}
+
+@keyframes morphBlob {
+  0%, 100% {
+    border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%;
+  }
+  33% {
+    border-radius: 46% 54% 58% 42% / 54% 42% 58% 46%;
+  }
+  66% {
+    border-radius: 54% 46% 42% 58% / 48% 58% 42% 52%;
+  }
 }
 
 @keyframes spinNeon {
@@ -1661,9 +1615,9 @@ html[data-fx="off"] .bg-3d-canvas {
   }
 
   .avatar-neon-glow {
-    width: min(240px, 100%);
+    width: min(256px, 100%);
     height: auto;
-    aspect-ratio: 256 / 306;
+    aspect-ratio: 1 / 1;
   }
 
   .profile-avatar-img {
@@ -1883,12 +1837,8 @@ html[data-theme="light"] .demo-caption {
   color: #1e293b;
 }
 
-html[data-theme="light"] .neon-spacer {
-  background: #ffffff;
-}
-
-html[data-theme="light"] .profile-avatar-img {
-  border-color: #ffffff;
+html[data-theme="light"] .avatar-neon-glow::after {
+  opacity: 0.22;
 }
 
 @media (max-width: 720px) {
