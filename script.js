@@ -246,8 +246,45 @@ const translations = {
 let currentLang = "ar";
 const htmlEl = document.documentElement;
 const langToggle = document.getElementById("langToggle");
+const themeToggle = document.getElementById("themeToggle");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.querySelector(".nav-links");
+
+function applyTheme(theme) {
+  if (theme === "light") {
+    htmlEl.setAttribute("data-theme", "light");
+    if (themeToggle) {
+      themeToggle.textContent = "🌙";
+      themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    }
+  } else {
+    htmlEl.removeAttribute("data-theme");
+    if (themeToggle) {
+      themeToggle.textContent = "☀️";
+      themeToggle.setAttribute("aria-label", "Switch to light mode");
+    }
+  }
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch {
+    // Ignore storage restriction
+  }
+}
+
+let savedTheme = "dark";
+try {
+  savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+} catch {
+  savedTheme = "dark";
+}
+applyTheme(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const isLight = htmlEl.getAttribute("data-theme") === "light";
+    applyTheme(isLight ? "dark" : "light");
+  });
+}
 
 function applyLanguage(lang) {
   currentLang = lang;
@@ -539,6 +576,7 @@ tiltTargets.forEach((card) => {
     });
 
     // Draw 3D wireframe connections
+    const isLightTheme = htmlEl.getAttribute("data-theme") === "light";
     ctx.lineWidth = 1;
     for (let i = 0; i < projected.length; i++) {
       for (let j = i + 1; j < projected.length; j++) {
@@ -547,8 +585,10 @@ tiltTargets.forEach((card) => {
         const dz = nodes[i].z - nodes[j].z;
         const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (dist < 0.72) {
-          const alpha = (1 - dist / 0.72) * 0.22;
-          ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+          const alpha = (1 - dist / 0.72) * (isLightTheme ? 0.28 : 0.22);
+          ctx.strokeStyle = isLightTheme
+            ? `rgba(79, 70, 229, ${alpha.toFixed(3)})`
+            : `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(projected[i].px, projected[i].py);
           ctx.lineTo(projected[j].px, projected[j].py);
@@ -560,7 +600,11 @@ tiltTargets.forEach((card) => {
     // Draw 3D nodes
     projected.forEach((p) => {
       const alpha = Math.max(0.15, Math.min(0.85, p.depth * 0.65));
-      ctx.fillStyle = p.z < 0 ? `rgba(34, 211, 238, ${alpha})` : `rgba(129, 140, 248, ${alpha * 0.6})`;
+      if (isLightTheme) {
+        ctx.fillStyle = p.z < 0 ? `rgba(2, 132, 199, ${alpha})` : `rgba(79, 70, 229, ${alpha * 0.65})`;
+      } else {
+        ctx.fillStyle = p.z < 0 ? `rgba(34, 211, 238, ${alpha})` : `rgba(129, 140, 248, ${alpha * 0.6})`;
+      }
       ctx.beginPath();
       ctx.arc(p.px, p.py, Math.max(1.4, p.depth * 2.5), 0, Math.PI * 2);
       ctx.fill();
@@ -571,7 +615,9 @@ tiltTargets.forEach((card) => {
       pt.z -= 0.003;
       if (pt.z < 0.2) pt.z = 2.5;
       const p = project(pt.x - mouseX * 0.15, pt.y - mouseY * 0.15, pt.z, Math.min(w, h) * 0.45, cx, cy);
-      ctx.fillStyle = `rgba(165, 243, 252, ${(0.35 / pt.z).toFixed(3)})`;
+      ctx.fillStyle = isLightTheme
+        ? `rgba(2, 132, 199, ${(0.3 / pt.z).toFixed(3)})`
+        : `rgba(165, 243, 252, ${(0.35 / pt.z).toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(p.px, p.py, pt.r * p.depth, 0, Math.PI * 2);
       ctx.fill();
