@@ -2,6 +2,17 @@ const translations = {
   ar: {
     metaTitle: "توفيق الحداد | مهندس برمجيات ومطور ذكاء اصطناعي",
     brandName: "توفيق الحداد",
+    settingsLabel: "القائمة",
+    settingsTitle: "تخصيص الموقع والتحكم",
+    setLang: "اللغة",
+    setTheme: "المظهر",
+    themeDark: "🌙 داكن",
+    themeLight: "☀️ فاتح",
+    setVoice: "صوت الشرح",
+    set3d: "تأثيرات 3D",
+    fxOn: "✨ مفعّلة",
+    fxOff: "مبسّط",
+    downloadSite: "⬇ تحميل نسخة الموقع (ZIP)",
     navAbout: "نبذة عني",
     navSkills: "المهارات",
     navEngineering: "المختبر البرمجي",
@@ -121,6 +132,17 @@ const translations = {
   en: {
     metaTitle: "Tawfik Al-Haddad | Software Engineer & AI Developer",
     brandName: "Tawfik Al-Haddad",
+    settingsLabel: "Settings",
+    settingsTitle: "Site Controls & Preferences",
+    setLang: "Language",
+    setTheme: "Theme",
+    themeDark: "🌙 Dark",
+    themeLight: "☀️ Light",
+    setVoice: "Voice Demo",
+    set3d: "3D Effects",
+    fxOn: "✨ Enabled",
+    fxOff: "Minimal",
+    downloadSite: "⬇ Download Portfolio (ZIP)",
     navAbout: "About",
     navSkills: "Skills",
     navEngineering: "Dev Lab",
@@ -244,54 +266,84 @@ const translations = {
 };
 
 let currentLang = "ar";
+let fx3dEnabled = true;
+let voiceEnabled = true;
 const htmlEl = document.documentElement;
-const langToggle = document.getElementById("langToggle");
-const themeToggle = document.getElementById("themeToggle");
+const settingsWrap = document.getElementById("settingsWrap");
+const settingsBtn = document.getElementById("settingsBtn");
+const settingsDropdown = document.getElementById("settingsDropdown");
+const langArBtn = document.getElementById("langArBtn");
+const langEnBtn = document.getElementById("langEnBtn");
+const themeDarkBtn = document.getElementById("themeDarkBtn");
+const themeLightBtn = document.getElementById("themeLightBtn");
+const menuVoiceBtn = document.getElementById("menuVoiceBtn");
+const fx3dToggle = document.getElementById("fx3dToggle");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.querySelector(".nav-links");
+
+function syncSettingsControls() {
+  if (langArBtn) langArBtn.classList.toggle("active", currentLang === "ar");
+  if (langEnBtn) langEnBtn.classList.toggle("active", currentLang === "en");
+  const isLight = htmlEl.getAttribute("data-theme") === "light";
+  if (themeDarkBtn) themeDarkBtn.classList.toggle("active", !isLight);
+  if (themeLightBtn) themeLightBtn.classList.toggle("active", isLight);
+  const dict = translations[currentLang];
+  if (menuVoiceBtn && typeof voiceEnabled !== "undefined") {
+    menuVoiceBtn.classList.toggle("off", !voiceEnabled);
+    menuVoiceBtn.textContent = voiceEnabled ? dict.voiceOn : dict.voiceOff;
+  }
+  if (fx3dToggle) {
+    fx3dToggle.classList.toggle("off", !fx3dEnabled);
+    fx3dToggle.textContent = fx3dEnabled ? dict.fxOn : dict.fxOff;
+  }
+}
 
 function applyTheme(theme) {
   if (theme === "light") {
     htmlEl.setAttribute("data-theme", "light");
-    if (themeToggle) {
-      themeToggle.textContent = "🌙";
-      themeToggle.setAttribute("aria-label", "Switch to dark mode");
-    }
   } else {
     htmlEl.removeAttribute("data-theme");
-    if (themeToggle) {
-      themeToggle.textContent = "☀️";
-      themeToggle.setAttribute("aria-label", "Switch to light mode");
-    }
   }
   try {
     localStorage.setItem("portfolio-theme", theme);
   } catch {
     // Ignore storage restriction
   }
+  syncSettingsControls();
+}
+
+function apply3dEffects(enabled) {
+  fx3dEnabled = enabled;
+  if (enabled) {
+    htmlEl.removeAttribute("data-fx");
+  } else {
+    htmlEl.setAttribute("data-fx", "off");
+  }
+  try {
+    localStorage.setItem("portfolio-fx3d", enabled ? "on" : "off");
+  } catch {
+    // Ignore storage restriction
+  }
+  syncSettingsControls();
 }
 
 let savedTheme = "dark";
+let savedFx = "on";
 try {
   savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+  savedFx = localStorage.getItem("portfolio-fx3d") || "on";
 } catch {
   savedTheme = "dark";
+  savedFx = "on";
 }
 applyTheme(savedTheme);
-
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const isLight = htmlEl.getAttribute("data-theme") === "light";
-    applyTheme(isLight ? "dark" : "light");
-  });
-}
+apply3dEffects(savedFx !== "off");
 
 function applyLanguage(lang) {
   currentLang = lang;
   const dict = translations[lang];
   htmlEl.lang = lang;
   htmlEl.dir = lang === "ar" ? "rtl" : "ltr";
-  langToggle.textContent = lang === "ar" ? "EN" : "عربي";
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -307,15 +359,45 @@ function applyLanguage(lang) {
   if (typeof demoVoiceBtn !== "undefined" && demoVoiceBtn) {
     demoVoiceBtn.textContent = voiceEnabled ? dict.voiceOn : dict.voiceOff;
   }
+  syncSettingsControls();
   if (typeof projectModal !== "undefined" && projectModal && projectModal.classList.contains("open")) {
     lastSpokenScene = -1;
     drawDemoFrame(currentModalKey, demoElapsed);
   }
 }
 
-langToggle.addEventListener("click", () => {
-  applyLanguage(currentLang === "ar" ? "en" : "ar");
-});
+function closeSettingsMenu() {
+  if (!settingsDropdown || !settingsBtn) return;
+  settingsDropdown.classList.remove("open");
+  settingsDropdown.setAttribute("aria-hidden", "true");
+  settingsBtn.setAttribute("aria-expanded", "false");
+}
+
+if (settingsBtn && settingsDropdown) {
+  settingsBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = !settingsDropdown.classList.contains("open");
+    settingsDropdown.classList.toggle("open", willOpen);
+    settingsDropdown.setAttribute("aria-hidden", String(!willOpen));
+    settingsBtn.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (settingsWrap && !settingsWrap.contains(e.target)) {
+      closeSettingsMenu();
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSettingsMenu();
+  });
+}
+
+if (langArBtn) langArBtn.addEventListener("click", () => applyLanguage("ar"));
+if (langEnBtn) langEnBtn.addEventListener("click", () => applyLanguage("en"));
+if (themeDarkBtn) themeDarkBtn.addEventListener("click", () => applyTheme("dark"));
+if (themeLightBtn) themeLightBtn.addEventListener("click", () => applyTheme("light"));
+if (fx3dToggle) fx3dToggle.addEventListener("click", () => apply3dEffects(!fx3dEnabled));
 
 menuToggle.addEventListener("click", () => {
   navLinks.classList.toggle("open");
@@ -471,6 +553,7 @@ tiltTargets.forEach((card) => {
   card.classList.add("tilt-3d");
 
   card.addEventListener("mousemove", (e) => {
+    if (!fx3dEnabled) return;
     const rect = card.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
@@ -1149,7 +1232,6 @@ let demoPlaying = false;
 let demoElapsed = 0;
 let demoLastTs = 0;
 let demoRafId = null;
-let voiceEnabled = true;
 let lastSpokenScene = -1;
 const loadedDemoImages = {};
 
@@ -1616,18 +1698,27 @@ if (demoReplayBtn) {
   });
 }
 
-if (demoVoiceBtn) {
-  demoVoiceBtn.addEventListener("click", () => {
-    voiceEnabled = !voiceEnabled;
+function toggleVideoVoice() {
+  voiceEnabled = !voiceEnabled;
+  if (demoVoiceBtn) {
     demoVoiceBtn.classList.toggle("muted", !voiceEnabled);
     demoVoiceBtn.textContent = voiceEnabled ? translations[currentLang].voiceOn : translations[currentLang].voiceOff;
-    if (!voiceEnabled) {
-      stopVoiceNarration();
-    } else if (demoPlaying) {
-      lastSpokenScene = -1;
-      drawDemoFrame(currentModalKey, demoElapsed);
-    }
-  });
+  }
+  syncSettingsControls();
+  if (!voiceEnabled) {
+    stopVoiceNarration();
+  } else if (demoPlaying) {
+    lastSpokenScene = -1;
+    drawDemoFrame(currentModalKey, demoElapsed);
+  }
+}
+
+if (demoVoiceBtn) {
+  demoVoiceBtn.addEventListener("click", toggleVideoVoice);
+}
+
+if (menuVoiceBtn) {
+  menuVoiceBtn.addEventListener("click", toggleVideoVoice);
 }
 
 if (demoScrubber) {
