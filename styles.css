@@ -389,10 +389,10 @@ section[id] {
 
 .avatar-neon-glow {
   position: relative;
-  width: 288px;
-  height: 266px;
+  width: 294px;
+  height: 272px;
   margin: 0 auto 1.35rem;
-  border-radius: 28px;
+  border-radius: 30px;
   isolation: isolate;
 }
 
@@ -400,64 +400,106 @@ section[id] {
   content: "";
   position: absolute;
   inset: -6px;
-  border-radius: 34px;
+  border-radius: 36px;
   background: conic-gradient(
     from 0deg,
-    rgba(34, 211, 238, 0.85),
-    rgba(99, 102, 241, 0.35),
-    rgba(236, 72, 153, 0.85),
-    rgba(99, 102, 241, 0.35),
-    rgba(34, 211, 238, 0.85)
+    rgba(0, 245, 212, 0.55),
+    rgba(59, 130, 246, 0.35),
+    rgba(255, 0, 127, 0.55),
+    rgba(168, 85, 247, 0.35),
+    rgba(0, 245, 212, 0.55)
   );
-  filter: blur(20px);
-  opacity: 0.85;
-  animation: pulseNeonGlow 2.4s ease-in-out infinite alternate;
+  filter: blur(18px);
+  opacity: 0.55;
+  animation: pulseNeonGlow 2.6s ease-in-out infinite alternate;
   z-index: -1;
+}
+
+.neon-line-outer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  padding: 2px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.neon-line-outer::before {
+  content: "";
+  position: absolute;
+  width: 190%;
+  height: 190%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 35deg,
+    #00f5d4 75deg,
+    #ffffff 100deg,
+    #38bdf8 130deg,
+    transparent 165deg 215deg,
+    #00f5d4 255deg,
+    #ffffff 280deg,
+    #6366f1 310deg,
+    transparent 345deg 360deg
+  );
+  animation: spinNeon 2.8s linear infinite;
+  z-index: 0;
+}
+
+.neon-spacer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  padding: 4px;
+  background: var(--bg);
 }
 
 .avatar-neon-ring {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 28px;
-  padding: 5px;
+  border-radius: 24px;
+  padding: 2px;
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: rgba(15, 23, 42, 0.9);
-  box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+  background: rgba(148, 163, 184, 0.12);
 }
 
 .avatar-neon-ring::before {
   content: "";
   position: absolute;
-  width: 180%;
-  height: 180%;
+  width: 190%;
+  height: 190%;
   background: conic-gradient(
-    from 0deg,
-    transparent 0deg 50deg,
-    #22d3ee 95deg,
-    #ffffff 120deg,
-    #6366f1 155deg,
-    transparent 185deg 230deg,
-    #ec4899 275deg,
-    #ffffff 300deg,
-    #a855f7 335deg,
-    transparent 360deg
+    from 90deg,
+    transparent 0deg 35deg,
+    #ff007f 75deg,
+    #ffffff 100deg,
+    #d946ef 130deg,
+    transparent 165deg 215deg,
+    #ff007f 255deg,
+    #ffffff 280deg,
+    #a855f7 310deg,
+    transparent 345deg 360deg
   );
-  animation: spinNeon 2.4s linear infinite;
+  animation: spinNeon 3.4s linear infinite reverse;
   z-index: 0;
 }
 
 .profile-avatar-img {
   position: relative;
   z-index: 1;
-  width: 278px;
-  height: 256px;
-  border-radius: 23px;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
   object-fit: cover;
   object-position: 50% 25%;
-  border: 2px solid #070b14;
+  border: 1px solid var(--bg);
   display: block;
 }
 
@@ -1706,12 +1748,12 @@ html[data-theme="light"] .demo-caption {
   color: #1e293b;
 }
 
-html[data-theme="light"] .avatar-neon-ring {
-  background: rgba(255, 255, 255, 0.92);
+html[data-theme="light"] .neon-spacer {
+  background: #ffffff;
 }
 
 html[data-theme="light"] .profile-avatar-img {
-  border-color: #f8fafc;
+  border-color: #ffffff;
 }
 
 @media (max-width: 720px) {
