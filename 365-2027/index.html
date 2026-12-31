@@ -346,15 +346,24 @@ footer .wave{display:block;width:100%;height:64px}
 .btn-row button:active{transform:scale(.97)}
 .btn-soft{background:var(--light);color:var(--dark);border:1.5px solid var(--soft)}
 .btn-outline{background:#fff;color:var(--emerald);border:1.5px solid var(--emerald)}
-.share-box{display:none;margin-top:18px;text-align:start}
-.share-box.show{display:block}
-.share-box label{font-weight:900;font-size:.92rem;color:var(--dark);display:block;margin-bottom:8px}
+.share-box{display:none;margin-top:18px;text-align:start;padding:16px;border-radius:18px;
+  background:linear-gradient(160deg,var(--light),#E2F2E7);border:1.5px solid var(--fresh);
+  box-shadow:0 16px 34px -20px rgba(7,61,39,.55)}
+.share-box.show{display:block;animation:modalIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.share-box label{font-weight:900;font-size:1rem;color:var(--dark);display:block;margin-bottom:10px}
 .share-line{display:flex;gap:8px}
-.share-line input{flex:1;min-width:0;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px dashed var(--emerald);
-  background:var(--light);font-family:'Poppins';font-size:.8rem;color:var(--dark);direction:ltr;text-align:left}
-.share-line button{flex:none;min-height:50px;padding:10px 20px;border-radius:12px;font-weight:900;color:#fff;
-  background:linear-gradient(160deg,var(--fresh),var(--dark))}
-.share-note{margin-top:8px;font-size:.85rem;font-weight:700;color:var(--muted);line-height:1.8}
+.share-line input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px dashed var(--emerald);
+  background:#fff;font-family:'Poppins';font-size:.78rem;color:var(--dark);direction:ltr;text-align:left}
+.share-line button{flex:none;min-height:52px;padding:10px 18px;border-radius:12px;font-weight:900;color:#fff;font-size:.98rem;
+  background:linear-gradient(160deg,var(--fresh),var(--dark));transition:transform .2s}
+.share-line button:active{transform:scale(.96)}
+.share-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.share-actions a{flex:1;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 14px;border-radius:12px;font-weight:900;font-size:.98rem;text-decoration:none;transition:transform .2s}
+.share-actions a:active{transform:scale(.97)}
+.btn-wa{color:#fff;background:linear-gradient(160deg,#25C05E,#0E7A3E);box-shadow:0 12px 26px -12px rgba(14,122,62,.7)}
+.btn-preview{color:var(--emerald);background:#fff;border:1.5px solid var(--emerald)}
+.share-note{margin-top:12px;font-size:.88rem;font-weight:700;color:var(--muted);line-height:1.9}
 .scratch-wrap{position:relative;margin:18px auto 4px;width:min(100%,360px);aspect-ratio:4/4.4;border-radius:20px;overflow:hidden;
   border:2px solid rgba(232,199,102,.7);box-shadow:0 24px 48px -16px rgba(0,0,0,.7);background:var(--deep)}
 .scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -591,7 +600,7 @@ footer .wave{display:block;width:100%;height:64px}
     <button class="x" type="button" data-close="customOverlay" aria-label="إغلاق">✕</button>
     <div class="modal-pad" style="text-align:start">
       <h2 id="customTitle" style="text-align:center">تخصيص تجربتك ⚙️</h2>
-      <p class="sub" style="text-align:center">خصّص الكروت بالاسم والرسالة، واصنع رابطًا مخصصًا جاهزًا للإرسال.</p>
+      <p class="sub" style="text-align:center">اكتب اسم الشخص ورسالتك، واضغط «إنشاء رابط خاص» — هيتولّد رابط كامل خاص بيه هو بس، غير الرابط العام، جاهز تبعتهوله على طول.</p>
       <div class="field">
         <label for="inTo">اسم الشخص اللي هتقدم له الكروت</label>
         <input id="inTo" type="text" maxlength="40" placeholder="اكتب الاسم هنا">
@@ -610,16 +619,20 @@ footer .wave{display:block;width:100%;height:64px}
       </div>
       <button class="btn-green" id="btnSaveCustom" type="button">حفظ التعديلات ✓</button>
       <div class="btn-row">
-        <button class="btn-outline" id="btnShare" type="button">إنشاء رابط مشاركة 🔗</button>
+        <button class="btn-outline" id="btnShare" type="button">إنشاء رابط خاص 🔗</button>
         <button class="btn-soft" type="button" data-close="customOverlay">إغلاق</button>
       </div>
       <div class="share-box" id="shareBox">
-        <label for="shareLink">رابط المشاركة المخصص</label>
+        <label id="shareLabel" for="shareLink">✅ الرابط الخاص جاهز</label>
         <div class="share-line">
           <input id="shareLink" type="text" readonly>
-          <button id="btnCopyShare" type="button">نسخ</button>
+          <button id="btnCopyShare" type="button">نسخ الرابط</button>
         </div>
-        <p class="share-note" id="shareNote">ألصق هذا الجزء في نهاية رابط الموقع بعد نشره، وستصل التجربة مخصصة بالاسم والرسالة — وكلمة السر مشفّرة، لا تظهر أبدًا كنص واضح في الرابط. 🔐</p>
+        <div class="share-actions">
+          <a class="btn-wa" id="btnWhats" href="#" target="_blank" rel="noopener">إرسال واتساب 💬</a>
+          <a class="btn-preview" id="btnPreviewLink" href="#" target="_blank" rel="noopener">معاينة الرابط 👀</a>
+        </div>
+        <p class="share-note" id="shareNote">ده رابط خاص بالشخص ده بس، غير الرابط العام: أول ما يفتحه هيلاقي التجربة مخصصة باسمه ورسالتك، وكلمة السر مش مكتوبة في الرابط أبدًا. 🔐</p>
       </div>
     </div>
   </div>
@@ -704,14 +717,98 @@ var CARDS=[
   msg:"فيه ابتسامة بتخفي وراها تعب كبير، ومع ذلك بتفضل أجمل ما في اليوم.. ربنا يديم الضحكة الصادقة، ويجعل 2027 سنة فرح وبهجة وصحة، وأيام خفيفة على القلب."}
 ];
 
-/* ---------- STATE (in-memory; personalization may arrive via URL params) ---------- */
-var state={to:"",from:"",greet:"",pass:"2027",passHash:"",sound:false,opened:{},celebrated:false,scratchDone:false};
+/* ---------- PRIVATE LINK CODEC ----------
+   Each personalized version gets its own unique link:
+   <site-url>#p=<random-id>.<encoded-payload>
+   The payload (recipient, sender, greeting, password HASH only)
+   is XOR-masked with the link id and base64url-encoded, so no
+   name or message is readable in the link itself. The plain
+   public URL (no #p=...) always shows the general version. */
+function utf8Bytes(str){
+  if(window.TextEncoder)return new TextEncoder().encode(str);
+  var u=unescape(encodeURIComponent(str)),b=new Uint8Array(u.length);
+  for(var i=0;i<u.length;i++)b[i]=u.charCodeAt(i);
+  return b;
+}
+function utf8String(bytes){
+  if(window.TextDecoder)return new TextDecoder().decode(bytes);
+  var s="";
+  for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);
+  return decodeURIComponent(escape(s));
+}
+function xorBytes(bytes,id){
+  var key=id+"::365/365::2027::"+id,out=new Uint8Array(bytes.length);
+  for(var i=0;i<bytes.length;i++)out[i]=bytes[i]^key.charCodeAt(i%key.length);
+  return out;
+}
+function b64urlEncode(bytes){
+  var bin="",CH=0x8000;
+  for(var i=0;i<bytes.length;i+=CH)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlDecode(str){
+  str=str.replace(/-/g,"+").replace(/_/g,"/");
+  while(str.length%4)str+="=";
+  var bin=atob(str),b=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+  return b;
+}
+function encodePrivate(id,payload){
+  return b64urlEncode(xorBytes(utf8Bytes(JSON.stringify(payload)),id));
+}
+function decodePrivate(id,data){
+  try{
+    var p=JSON.parse(utf8String(xorBytes(b64urlDecode(data),id)));
+    return (p&&p.v===1)?p:null;
+  }catch(e){return null}
+}
+function newLinkId(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",id="",i;
+  try{
+    var buf=new Uint8Array(10);crypto.getRandomValues(buf);
+    for(i=0;i<10;i++)id+=chars[buf[i]%chars.length];
+  }catch(e){
+    for(i=0;i<10;i++)id+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  return id;
+}
+var PUBLIC_URL="https://tawfeekalhaddad.github.io/365-2027/";
+function shareBase(){
+  /* On the published site (GitHub Pages / Netlify) build the link
+     from the current page address; anywhere else (in-app preview,
+     local file) fall back to the canonical public address so the
+     generated link is always complete and sendable. */
+  try{
+    var h=window.location.hostname;
+    if(h==="tawfeekalhaddad.github.io"||/\.netlify\.app$/.test(h)){
+      var path=window.location.pathname;
+      if(!/\/$/.test(path))path=path.replace(/[^\/]*$/,"");
+      return window.location.origin+path;
+    }
+  }catch(e){}
+  return PUBLIC_URL;
+}
+
+/* ---------- STATE (in-memory; personalization arrives via private link) ---------- */
+var state={to:"",from:"",greet:"",pass:"2027",passHash:"",privateId:"",sound:false,opened:{},celebrated:false,scratchDone:false};
 try{
   var q=new URLSearchParams(window.location.search);
   state.to=(q.get("to")||"").slice(0,40);
   state.from=(q.get("from")||"").slice(0,40);
   state.greet=(q.get("g")||"").slice(0,160);
   state.passHash=(q.get("k")||"").slice(0,80);
+  var hm=/#p=([A-Za-z0-9]+)\.([A-Za-z0-9\-_]+)/.exec(window.location.hash||"");
+  if(hm){
+    var pp=decodePrivate(hm[1],hm[2]);
+    if(pp){
+      state.to=String(pp.t||"").slice(0,40);
+      state.from=String(pp.f||"").slice(0,40);
+      state.greet=String(pp.g||"").slice(0,160);
+      state.passHash=String(pp.k||"").slice(0,80);
+      state.privateId=hm[1];
+    }
+  }
 }catch(e){}
 
 function greetLine(){return state.to?("كل سنة وأنتم بخير يا "+state.to+"! ✨"):"كل سنة وأنتم بخير وصحة وسعادة! ✨"}
@@ -1135,30 +1232,63 @@ $("#btnSaveCustom").addEventListener("click",function(){
   closeOverlay("customOverlay");
 });
 $("#btnShare").addEventListener("click",function(){
+  if(!$("#inTo").value.trim()){
+    toast("اكتب اسم الشخص الأول عشان الرابط يبقى خاص بيه ✍️");
+    sndErr();$("#inTo").focus();
+    return;
+  }
+  var typedPass=$("#inPass").value.trim();
   applyCustom();
-  var pass=$("#inPass").value.trim()||state.pass;
-  hashPass(pass).then(function(h){
-    var params=new URLSearchParams();
-    if(state.to)params.set("to",state.to);
-    if(state.from)params.set("from",state.from);
-    if(state.greet)params.set("g",state.greet);
-    params.set("k",h);
-    $("#shareLink").value="?"+params.toString();
+  /* Password travels as a SHA-256 hash only — never readable.
+     If this page itself arrived via a private link and no new
+     password was typed, keep that link's existing hash. */
+  var hashPromise=typedPass?hashPass(typedPass)
+    :(state.passHash?Promise.resolve(state.passHash):hashPass(state.pass));
+  hashPromise.then(function(h){
+    var id=newLinkId();
+    var data=encodePrivate(id,{v:1,t:state.to,f:state.from,g:state.greet,k:h});
+    var link=shareBase()+"#p="+id+"."+data;
+    var input=$("#shareLink");
+    input.value=link;
+    $("#shareLabel").textContent="✅ الرابط الخاص بـ "+state.to+" جاهز";
+    $("#shareNote").textContent="ده رابط خاص بـ "+state.to+" بس، غير الرابط العام: أول ما يفتحه هيلاقي التجربة مخصصة باسمه ورسالتك، وكلمة السر مش مكتوبة في الرابط أبدًا 🔐 انسخه وابعهوله على طول — ولو عاوز رابط لشخص تاني، غيّر الاسم واضغط «إنشاء رابط خاص» من جديد.";
+    $("#btnWhats").href="https://wa.me/?text="+encodeURIComponent(
+      "كل سنة وأنتم بخير ✨ فيه كروت عام جديد 2027 مخصصة ليك بالاسم، افتح الرابط الخاص بيك: "+link);
+    $("#btnPreviewLink").href=link;
     $("#shareBox").classList.add("show");
-    sndClick();
-    toast("تم إنشاء رابط المشاركة — كلمة السر مشفّرة 🔐");
+    sndWin();
+    toast("تم إنشاء الرابط الخاص بـ "+state.to+" 🔗✨");
+    input.focus();input.select();
+    try{input.setSelectionRange(0,input.value.length)}catch(e){}
+    $("#shareBox").scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+  }).catch(function(){
+    toast("حصلت مشكلة في إنشاء الرابط، جرّب تاني 🌿");
+  });
+});
+/* Editing any field after generating hides the old link, so a
+   link made for one person can never be sent to another by mistake. */
+["inTo","inFrom","inPass","inGreet"].forEach(function(id){
+  $("#"+id).addEventListener("input",function(){
+    $("#shareBox").classList.remove("show");
   });
 });
 $("#btnCopyShare").addEventListener("click",function(){
-  var input=$("#shareLink");input.focus();input.select();
-  function done(){toast("تم نسخ رابط المشاركة بنجاح ✅");sndWin()}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(input.value).then(done).catch(function(){
-      try{document.execCommand("copy");done()}catch(e){toast("انسخ الرابط يدويًا من الحقل 📋")}
-    });
-  }else{
-    try{document.execCommand("copy");done()}catch(e){toast("انسخ الرابط يدويًا من الحقل 📋")}
+  var input=$("#shareLink"),btn=this;
+  if(!input.value){toast("اضغط «إنشاء رابط خاص» الأول 🔗");return}
+  input.focus();input.select();
+  try{input.setSelectionRange(0,input.value.length)}catch(e){}
+  function done(){
+    toast("تم نسخ الرابط الخاص بنجاح ✅ ابعته على طول");sndWin();
+    btn.textContent="تم النسخ ✓";
+    setTimeout(function(){btn.textContent="نسخ الرابط"},2600);
   }
+  function manual(){toast("الرابط متحدد قدامك — انسخه يدويًا 📋")}
+  function legacyCopy(){
+    try{if(document.execCommand("copy"))done();else manual()}catch(e){manual()}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(input.value).then(done).catch(legacyCopy);
+  }else legacyCopy();
 });
 
 /* ---------- INTRO ---------- */
@@ -1188,6 +1318,12 @@ $("#btnCopyShare").addEventListener("click",function(){
 })();
 $("#introPrayer").textContent="“"+PRAYERS[Math.floor(Math.random()*PRAYERS.length)]+"”";
 refreshPersonal();updateProgress();
+/* Pasting a private link into an already-open tab only changes the
+   hash without reloading — reload once so that person's version applies. */
+window.addEventListener("hashchange",function(){
+  var m=/#p=([A-Za-z0-9]+)\./.exec(window.location.hash||"");
+  if(m&&m[1]!==state.privateId)window.location.reload();
+});
 $("#btnStart").addEventListener("click",function(){
   sndWin();
   $("#intro").classList.add("gone");
