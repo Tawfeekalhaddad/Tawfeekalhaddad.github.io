@@ -112,9 +112,7 @@ img{max-width:100%}
   transform:translateY(calc(var(--sy,0) * 0.14px));will-change:transform}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
 @media(max-width:920px){.hero{padding:38px 0 18px}.hero-grid{grid-template-columns:1fr;gap:46px}}
-.avail{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:.86rem;font-weight:600;color:var(--ink2)}
-.avail .sq{width:10px;height:10px;background:var(--green);flex:none;transform:rotate(45deg)}
-h1{font-size:clamp(2rem,4.8vw,3.45rem);line-height:1.18;margin:16px 0 4px;font-weight:800;letter-spacing:-.01em;
+h1{font-size:clamp(2rem,4.8vw,3.45rem);line-height:1.18;margin:0 0 4px;font-weight:800;letter-spacing:-.01em;
   text-shadow:2px 2px 0 var(--line),4px 4px 0 var(--line)}
 html[dir="ltr"] h1{font-family:"Archivo",sans-serif;line-height:1.06;letter-spacing:-.025em}
 h1 .accent-name{color:var(--accent)}
@@ -597,7 +595,6 @@ ar:{
   dir:"rtl", lang:"ar", brand:"توفيق الحداد", brandSub:"Tawfeek Al-Haddad",
   langBtn:"EN", themeDark:"داكن", themeLight:"فاتح",
   nav:[["#projects","المشاريع"],["#skills","المهارات"],["#services","خدماتي"],["#experience","الخبرات"],["#education","التعليم والشهادات"],["#lab","المختبر"],["#contact","تواصل معي"]],
-  avail:"القاهرة، مصر — بدوّر على شغل أو تدريب في هندسة البرمجيات",
   h1:'أهلاً، أنا <span class="accent-name">توفيق الحداد</span>',
   role:"Software Engineer | AI &amp; Backend Developer | CS Student",
   lede:'أنا طالب علوم حاسب في جامعة حلوان الأهلية. أغلب اللي ببنيه <strong>بيتستخدم فعلاً</strong>: نظام مخازن مؤسسة تنمية محلية أنا اللي بنيته ولسه بديره بنفسي، و«بصيرة» — مشروع ملاحة داخلية بيساعد المكفوفين يتحركوا جوه المباني.',
@@ -702,7 +699,6 @@ en:{
   dir:"ltr", lang:"en", brand:"Tawfeek Al-Haddad", brandSub:"توفيق الحداد",
   langBtn:"عربي", themeDark:"Dark", themeLight:"Light",
   nav:[["#projects","Projects"],["#skills","Skills"],["#services","Services"],["#experience","Experience"],["#education","Education"],["#lab","Dev Lab"],["#contact","Contact"]],
-  avail:"Cairo, Egypt — looking for a software role or internship",
   h1:'Hi, I’m <span class="accent-name">Tawfeek Al-Haddad</span>',
   role:"Software Engineer | AI &amp; Backend Developer | CS Student",
   lede:'I’m a computer science student at Helwan National University. Most of what I build <strong>gets used by real people</strong>: the warehouse system at a Local Development Foundation, which I built and still run myself, and Baseera — indoor navigation to help blind people get around inside buildings.',
@@ -864,7 +860,6 @@ ar:{
   errName:"اكتب اسمك عشان أعرف بكلم مين.", errMsg:"اكتب رسالة قصيرة على الأقل (5 حروف).",
   faqTitle:"أسئلة بتتسأل كتير",
   faq:[
-    ["متاح لتدريب أو شغل؟","أيوه، بدوّر على شغل أو تدريب في هندسة البرمجيات، ومتاح كمان لمشاريع حرة. كلمني واتساب ونتفق على التفاصيل."],
     ["مكانك فين؟ وبتشتغل عن بُعد؟","أنا في القاهرة، ودراستي في جامعة حلوان الأهلية. بالنسبة للشغل عن بُعد، كلمني ونتفق حسب طبيعة الشغل."],
     ["إيه أقوى حاجة عندك؟","إني ببني حاجات بتتستخدم فعلاً: نظام مخازن مؤسسة تنمية محلية أنا اللي بنيته وبديره، وبصيرة للملاحة الداخلية للمكفوفين. الكود كله على GitHub تقدر تشوفه بنفسك."],
     ["أسرع طريقة أكلمك بيها؟","واتساب على ‎+20 102 106 4368‎. لو الموضوع طويل أو فيه ملفات، الإيميل أحسن: tawfeekalhaddad20@gmail.com"]
@@ -933,7 +928,6 @@ en:{
   errName:"Please add your name so I know who I am talking to.", errMsg:"Please write a short message (at least 5 characters).",
   faqTitle:"Frequently asked",
   faq:[
-    ["Are you available for an internship or a job?","Yes — I am looking for a software role or internship, and I also take freelance projects. Message me on WhatsApp and we will agree on the details."],
     ["Where are you based? Do you work remotely?","I am in Cairo and study at Helwan National University. For remote work, message me and we will agree based on the nature of the work."],
     ["What is your strongest point?","I build things that get used: the Local Development Foundation warehouse system, which I built and run, and Baseera for indoor navigation for the blind. All the code is on GitHub for you to inspect."],
     ["What is the fastest way to reach you?","WhatsApp at +20 102 106 4368. If it is long or has attachments, email is better: tawfeekalhaddad20@gmail.com"]
@@ -1011,7 +1005,6 @@ function render(lang){
   /* HERO */
   + '<div class="wrap hero"><canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas><div class="hero-ghost" aria-hidden="true">CAIRO</div><div class="hero-grid">'
   +   '<div>'
-  +     '<span class="avail"><span class="sq"></span>'+t.avail+'</span>'
   +     '<h1>'+t.h1+'</h1>'
   +     '<p class="role">'+t.role+'</p>'
   +     '<p class="lede">'+t.lede+'</p>'
